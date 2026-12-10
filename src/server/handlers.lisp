@@ -20,7 +20,10 @@
                 #:render-playground)
   (:export #:handle-request
            #:*headline-limit*
-           #:*body-limit*))
+           #:*body-limit*
+           #:*max-links-limit*
+           #:count-links
+           #:spam-links-p))
 
 (in-package :cl-bbs/handlers)
 
@@ -35,6 +38,32 @@
            (parse-integer (uiop:getenv "SBBS_BODY_LIMIT") :junk-allowed t))
       4096)
   "Maximum character limit for post bodies.")
+
+(defparameter *max-links-limit*
+  (or (and (uiop:getenv "SBBS_MAX_LINKS")
+           (parse-integer (uiop:getenv "SBBS_MAX_LINKS") :junk-allowed t))
+      5)
+  "Maximum number of links allowed per post or comment (anti-spam).")
+
+(defparameter *link-scanner*
+  (cl-ppcre:create-scanner
+   "(?:https?://[^\\s<>\"'\\)]+|(?<![\\w./-])www\\.[^\\s<>\"'\\)]+)"
+   :case-insensitive-mode t)
+  "Regex scanner matching HTTP(S) and bare www. links for anti-spam detection.")
+
+(defun count-links (text)
+  "Counts the number of HTTP(S) and www. links present in TEXT."
+  (if (and text (stringp text) (plusp (length text)))
+      (let ((count 0))
+        (cl-ppcre:do-matches (start end *link-scanner* text count)
+          (declare (ignore start end))
+          (incf count)))
+      0))
+
+(defun spam-links-p (&rest texts)
+  "Returns T if the total number of links across TEXTS exceeds *MAX-LINKS-LIMIT*."
+  (> (reduce #'+ texts :key #'count-links :initial-value 0)
+     *max-links-limit*))
 
 (defun parse-cookies (cookie-string)
   "Parses a Cookie header string like 'theme=dark; foo=bar' into an alist."
@@ -743,6 +772,12 @@ hyphens, and underscores. Otherwise returns nil to prevent injection/directory t
              `(400 (:content-type "text/html; charset=utf-8")
                    (,(render-error-page (format nil "Post body exceeds maximum length of ~D characters" *body-limit*)
                                         cl-bbs/views:*preferences*))))
+            ((spam-links-p titulus epistula)
+             `(400 (:content-type "text/html; charset=utf-8")
+                   (,(render-error-page
+                      (format nil "Post rejected as spam: maximum of ~D links allowed"
+                              *max-links-limit*)
+                      cl-bbs/views:*preferences*))))
             (t
              (progn
                 (when (is-board-locked board)
@@ -805,6 +840,12 @@ hyphens, and underscores. Otherwise returns nil to prevent injection/directory t
                `(400 (:content-type "text/html; charset=utf-8")
                      (,(render-error-page (format nil "Post body exceeds maximum length of ~D characters" *body-limit*)
                                           cl-bbs/views:*preferences*))))
+              ((spam-links-p epistula)
+               `(400 (:content-type "text/html; charset=utf-8")
+                     (,(render-error-page
+                        (format nil "Post rejected as spam: maximum of ~D links allowed"
+                                *max-links-limit*)
+                        cl-bbs/views:*preferences*))))
               (t
                (progn
                   (when (is-board-locked board)

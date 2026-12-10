@@ -339,3 +339,82 @@
                                             (first (third res))))))))
       (setf cl-bbs/handlers:*headline-limit* original-headline-limit)
       (setf cl-bbs/handlers:*body-limit* original-body-limit))))
+
+(define-test test-anti-spam-link-limit
+  :parent integration
+  (cl-bbs/storage:ensure-board-dirs "spamtest")
+  (let ((board-dir (merge-pathnames "sexp/spamtest/" cl-bbs/storage:*base-dir*))
+        (five-links (concatenate 'string
+                                 "https://a.com https://b.com http://c.com "
+                                 "www.d.com https://e.com"))
+        (six-links (concatenate 'string
+                                "https://a.com https://b.com http://c.com "
+                                "www.d.com https://e.com https://f.com")))
+    (unwind-protect
+         (progn
+           ;; 1. POST New Thread with 6 links in body (should be blocked with 400)
+           (let* ((body-str (format nil "titulus=SpamTest&epistula=~a" (quri:url-encode six-links)))
+                  (body-bytes (flexi-streams:string-to-octets body-str :external-format :utf-8))
+                  (stream (flexi-streams:make-in-memory-input-stream body-bytes))
+                  (env (list :path-info "/spamtest/post"
+                             :request-method :post
+                             :content-length (length body-bytes)
+                             :raw-body stream))
+                  (res (cl-bbs/handlers:handle-request env)))
+             (is = 400 (first res))
+             (is equal "text/html; charset=utf-8" (getf (second res) :content-type))
+             (true (not (null (search "Post rejected as spam: maximum of 5 links allowed"
+                                      (first (third res)))))))
+
+           ;; 2. POST New Thread with 2 links in headline + 4 in body = 6 (should be blocked)
+           (let* ((body-str (format nil "titulus=~a&epistula=~a"
+                                    (quri:url-encode "https://a.com https://b.com")
+                                    (quri:url-encode "https://c.com https://d.com https://e.com https://f.com")))
+                  (body-bytes (flexi-streams:string-to-octets body-str :external-format :utf-8))
+                  (stream (flexi-streams:make-in-memory-input-stream body-bytes))
+                  (env (list :path-info "/spamtest/post"
+                             :request-method :post
+                             :content-length (length body-bytes)
+                             :raw-body stream))
+                  (res (cl-bbs/handlers:handle-request env)))
+             (is = 400 (first res))
+             (true (not (null (search "Post rejected as spam: maximum of 5 links allowed"
+                                      (first (third res)))))))
+
+           ;; 3. POST New Thread with exactly 5 links (should succeed with 303)
+           (let* ((body-str (format nil "titulus=Allowed&epistula=~a" (quri:url-encode five-links)))
+                  (body-bytes (flexi-streams:string-to-octets body-str :external-format :utf-8))
+                  (stream (flexi-streams:make-in-memory-input-stream body-bytes))
+                  (env (list :path-info "/spamtest/post"
+                             :request-method :post
+                             :content-length (length body-bytes)
+                             :raw-body stream))
+                  (res (cl-bbs/handlers:handle-request env)))
+             (is = 303 (first res)))
+
+           ;; 4. POST Reply/Comment with 6 links (should be blocked with 400)
+           (let* ((body-str (format nil "epistula=~a" (quri:url-encode six-links)))
+                  (body-bytes (flexi-streams:string-to-octets body-str :external-format :utf-8))
+                  (stream (flexi-streams:make-in-memory-input-stream body-bytes))
+                  (env (list :path-info "/spamtest/1/post"
+                             :request-method :post
+                             :content-length (length body-bytes)
+                             :raw-body stream))
+                  (res (cl-bbs/handlers:handle-request env)))
+             (is = 400 (first res))
+             (is equal "text/html; charset=utf-8" (getf (second res) :content-type))
+             (true (not (null (search "Post rejected as spam: maximum of 5 links allowed"
+                                      (first (third res)))))))
+
+           ;; 5. POST Reply/Comment with exactly 5 links (should succeed with 303)
+           (let* ((body-str (format nil "epistula=~a" (quri:url-encode five-links)))
+                  (body-bytes (flexi-streams:string-to-octets body-str :external-format :utf-8))
+                  (stream (flexi-streams:make-in-memory-input-stream body-bytes))
+                  (env (list :path-info "/spamtest/1/post"
+                             :request-method :post
+                             :content-length (length body-bytes)
+                             :raw-body stream))
+                  (res (cl-bbs/handlers:handle-request env)))
+             (is = 303 (first res))))
+      (when (probe-file board-dir)
+        (uiop:delete-directory-tree board-dir :validate t)))))
