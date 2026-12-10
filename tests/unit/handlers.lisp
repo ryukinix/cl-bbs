@@ -146,3 +146,32 @@
     (let ((board-dir (merge-pathnames "sexp/shametest/" cl-bbs/storage:*base-dir*)))
       (when (probe-file board-dir)
         (uiop:delete-directory-tree board-dir :validate t)))))
+
+(define-test test-count-links-and-spam-detection
+  :parent unit
+  ;; Basic counts
+  (is = 0 (cl-bbs/handlers:count-links nil))
+  (is = 0 (cl-bbs/handlers:count-links ""))
+  (is = 0 (cl-bbs/handlers:count-links "Just a regular message without URLs."))
+  (is = 0 (cl-bbs/handlers:count-links "Not a bare link: foo.www.bar"))
+  (is = 1 (cl-bbs/handlers:count-links "Visit https://www.example.com/page for info"))
+  (is = 2 (cl-bbs/handlers:count-links "HTTP://a.com and www.b.org/test"))
+  (is = 2 (cl-bbs/handlers:count-links "(https://a.com) [link](https://b.com)"))
+
+  ;; Threshold checks (default limit is 5)
+  (let ((cl-bbs/handlers:*max-links-limit* 5)
+        (five-links (concatenate 'string
+                                 "https://a.com https://b.com http://c.com "
+                                 "www.d.com https://e.com"))
+        (six-links (concatenate 'string
+                                "https://a.com https://b.com http://c.com "
+                                "www.d.com https://e.com https://f.com")))
+    (is = 5 (cl-bbs/handlers:count-links five-links))
+    (is = 6 (cl-bbs/handlers:count-links six-links))
+    (false (cl-bbs/handlers:spam-links-p five-links))
+    (true (cl-bbs/handlers:spam-links-p six-links))
+    ;; Combined across headline and body
+    (false (cl-bbs/handlers:spam-links-p "https://a.com https://b.com"
+                                         "https://c.com https://d.com https://e.com"))
+    (true (cl-bbs/handlers:spam-links-p "https://a.com https://b.com"
+                                        "https://c.com https://d.com https://e.com https://f.com"))))
