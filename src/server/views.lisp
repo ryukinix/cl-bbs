@@ -655,7 +655,7 @@ stylesheet THEME, default-board and search configuration."
                      (:p :style "color: #555; font-size: 0.9em; margin-bottom: 0.8em;"
                          "Customize the look and feel of the textboard.")
                      (:div :class "theme-selector-container"
-                           (dolist (item '("default" "dark" "no" "colored" "matrix"))
+                           (dolist (item '("default" "dark" "no" "colored" "matrix" "FF7"))
                              (cl-who:htm
                               (:label :class "theme-option-label" :style "margin-right: 15px;"
                                       (:input :type "radio"

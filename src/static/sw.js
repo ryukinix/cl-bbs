@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cl-bbs-v2';
+const CACHE_NAME = 'cl-bbs-v3';
 const ASSETS = [
   '/static/styles/themes/default.css',
   '/static/styles/themes/dark.css',
   '/static/styles/themes/no.css',
   '/static/styles/themes/colored.css',
   '/static/styles/themes/matrix.css',
+  '/static/styles/themes/FF7.css',
   '/static/favicon.ico',
   '/static/schemebbs.png'
 ];
