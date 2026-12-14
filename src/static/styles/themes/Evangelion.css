@@ -1,0 +1,804 @@
+@import url("../common.css");
+
+/* Evangelion Theme — inspired by ff.bio/ui/evangelion (NERV / MAGI control room UI) */
+:root {
+  --eva-bg: #060405;
+  --eva-panel: #0b0708;
+  --eva-panel-alt: #120b0c;
+  --eva-ink: #f4e8dc;
+  --eva-muted: #9c8a7a;
+  --eva-amber: #f08724;
+  --eva-amber-hi: #ffa242;
+  --eva-amber-dim: rgba(240, 135, 36, 0.48);
+  --eva-amber-faint: rgba(240, 135, 36, 0.12);
+  --eva-amber-glow: 0 0 12px rgba(240, 135, 36, 0.4);
+  --eva-red: #dc2626;
+  --eva-red-hi: #ff3b30;
+  --eva-green: #3ce678;
+  --eva-blue: #4da6ff;
+  --eva-blue-bg: rgba(29, 78, 216, 0.18);
+  --eva-hazard: repeating-linear-gradient(
+    -55deg,
+    #f08724 0px,
+    #f08724 10px,
+    #1c0a05 10px,
+    #1c0a05 20px
+  );
+}
+
+::selection {
+  background-color: var(--eva-amber);
+  color: var(--eva-bg);
+  text-shadow: none;
+}
+
+* {
+  scrollbar-color: var(--eva-amber) #140b09;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0d0708;
+  border-left: 1px solid var(--eva-amber-dim);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--eva-amber);
+  border: 1px solid #060405;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 2em 0;
+  background-color: var(--eva-bg);
+  color: var(--eva-ink);
+  font-family: "Share Tech Mono", "Courier Prime", "SF Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top boards header bar — NERV control bar */
+body > div:first-of-type {
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber-dim);
+  border-bottom: 2px solid var(--eva-amber);
+  box-shadow: 0 2px 14px rgba(240, 135, 36, 0.25);
+  padding: 8px 14px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body > div:first-of-type p.boards {
+  color: var(--eva-muted);
+  font-size: 0.9em !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Board Name — MAGI double-framed title */
+h1 {
+  margin: 0.5em 2% 0.3em 2%;
+  padding: 0.25em 0.7em;
+  font-size: 1.9em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--eva-amber);
+  text-shadow: 0 0 10px rgba(240, 135, 36, 0.55);
+  display: inline-block;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber);
+  box-shadow:
+    inset 0 0 0 2px var(--eva-bg),
+    inset 0 0 0 3px var(--eva-amber-dim),
+    0 0 14px rgba(240, 135, 36, 0.22);
+}
+
+/* Headlines */
+h2 {
+  margin: 0.7em 2% 0.4em 2%;
+  padding: 0.4em 0.8em;
+  font-size: 1.3em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--eva-amber);
+  text-shadow: 0 0 8px rgba(240, 135, 36, 0.35);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber-dim);
+  border-left: 4px solid var(--eva-amber);
+}
+
+h2 a,
+h2 a:visited {
+  color: var(--eva-amber);
+}
+
+h2 a:hover {
+  color: var(--eva-amber-hi);
+  text-shadow: 0 0 12px rgba(255, 162, 66, 0.6);
+  text-decoration: none;
+}
+
+h2 samp {
+  font-size: 0.66em;
+}
+
+h3 {
+  color: var(--eva-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 6px rgba(240, 135, 36, 0.3);
+}
+
+/* Glowing amber telemetry divider */
+hr {
+  border: 0;
+  margin: 1em 2%;
+  padding: 0;
+  height: 1px;
+  background-color: var(--eva-amber);
+  box-shadow: 0 0 8px rgba(240, 135, 36, 0.55);
+}
+
+p.newthread {
+  margin: 1em 2% 2em 2%;
+  padding: 1em 1.2em;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber-dim);
+}
+
+/* Boardlist */
+p.boardlist {
+  margin: 0.8em 2% 0 2%;
+  font-size: 0.85em;
+  color: var(--eva-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Navigation menu */
+p.nav {
+  margin: 0.5em 2% 0.5em 2%;
+  padding: 6px 14px;
+  font-size: 0.9em;
+  font-style: normal;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eva-amber);
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber-dim);
+}
+
+/* Thread navigation jump arrow */
+pre.jump {
+  margin: 0 2% -0.5em 0;
+  padding: 0;
+  background-color: transparent;
+  font-size: 1.1em;
+  font-family: inherit;
+  font-weight: bold;
+  word-spacing: 1em;
+  text-align: right;
+}
+
+pre.jump a {
+  text-decoration: none;
+  color: var(--eva-amber);
+}
+
+pre.jump a:hover {
+  color: var(--eva-amber-hi);
+  text-shadow: var(--eva-amber-glow);
+}
+
+/* Links */
+a,
+a:visited,
+a:active {
+  color: var(--eva-amber);
+  text-decoration: none;
+  transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+
+a:hover {
+  color: var(--eva-amber-hi);
+  text-shadow: 0 0 8px rgba(240, 135, 36, 0.55);
+  text-decoration: underline;
+}
+
+a:target {
+  background-color: var(--eva-amber);
+  color: var(--eva-bg);
+  text-shadow: none;
+  text-decoration: none;
+  padding: 0 4px;
+}
+
+/* Posts & Threads */
+dl {
+  margin: 0.5em 2% 0 2%;
+  padding: 0;
+}
+
+dt {
+  margin: 0.7em 0 0.25em 0;
+  padding: 0;
+}
+
+/* Post number — NERV tactical badge */
+dt a {
+  font-size: 0.95em;
+  font-weight: bold;
+  color: var(--eva-bg);
+  background-color: var(--eva-amber);
+  padding: 1px 8px;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+dt a:hover {
+  background-color: var(--eva-amber-hi);
+  color: var(--eva-bg);
+  text-decoration: none;
+  box-shadow: var(--eva-amber-glow);
+}
+
+/* Post date */
+dt code,
+dt samp {
+  font-size: 0.88em;
+  font-family: inherit;
+  color: var(--eva-muted);
+  margin-left: 0.6em;
+  letter-spacing: 0.04em;
+}
+
+/* Collapsed post indicator */
+dt.collapsed {
+  color: var(--eva-muted);
+  font-size: 0.9em;
+}
+
+dt.collapsed a {
+  background: transparent;
+  color: var(--eva-amber);
+  border: 1px solid var(--eva-amber-dim);
+  padding: 1px 6px;
+}
+
+dt.collapsed a:hover {
+  background: var(--eva-amber);
+  color: var(--eva-bg);
+}
+
+/* Post body — NERV Telemetry Panel */
+dd {
+  margin: 0.3em 0 1.25em 0;
+  padding: 0.9em 1.2em;
+  line-height: 1.55;
+  color: var(--eva-ink);
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber-dim);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+dd:hover {
+  border-color: var(--eva-amber);
+}
+
+dd p {
+  margin: 0.7em 0;
+  padding: 0;
+  background-color: transparent;
+  word-wrap: break-word;
+}
+
+dd p:first-child {
+  margin-top: 0;
+}
+
+dd p:last-child {
+  margin-bottom: 0;
+}
+
+dd pre,
+dd code {
+  font-size: 0.95em;
+  font-family: "SF Mono", "Consolas", "Menlo", "DejaVu Sans Mono", monospace;
+  text-shadow: none !important;
+}
+
+/* Pattern Blue inline code & code blocks */
+dd code {
+  background-color: var(--eva-blue-bg);
+  border: 1px solid rgba(77, 166, 255, 0.45);
+  padding: 1px 5px;
+  color: #93c5fd;
+}
+
+dd pre {
+  margin: 1em 0;
+  padding: 10px 12px;
+  color: var(--eva-ink);
+  background-color: #05070e;
+  border: 1px solid rgba(77, 166, 255, 0.4);
+  border-left: 3px solid var(--eva-blue);
+  line-height: 1.45;
+  overflow: auto;
+}
+
+.lisp-code-block {
+  text-shadow: none !important;
+}
+
+/* Synchro Green quotes */
+blockquote {
+  border-left: 3px solid var(--eva-green);
+  margin: 0.8em 0;
+  padding: 0.25em 0 0.25em 0.9em;
+  background-color: rgba(60, 230, 120, 0.06);
+  color: var(--eva-green);
+}
+
+blockquote:hover {
+  background-color: rgba(60, 230, 120, 0.11);
+}
+
+/* Spoilers — Classified / Redacted block */
+del {
+  background-color: #1a0f0b;
+  color: #1a0f0b;
+  border: 1px dashed var(--eva-amber-dim);
+  text-decoration: none;
+  padding: 0 4px;
+  transition: all 0.2s ease;
+}
+
+del:hover,
+del:active {
+  background-color: transparent;
+  color: var(--eva-ink);
+  border-color: var(--eva-amber);
+}
+
+/* Thread list table — MAGI telemetry table */
+table {
+  margin: 1em 2%;
+  padding: 0;
+  width: 96%;
+  border-collapse: collapse;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber);
+}
+
+th {
+  color: var(--eva-amber);
+  background-color: var(--eva-amber-faint);
+  padding: 0.6em 0.8em;
+  font-family: inherit;
+  font-weight: bold;
+  text-align: left;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--eva-amber);
+}
+
+td {
+  border: 0;
+  border-bottom: 1px solid rgba(240, 135, 36, 0.2);
+  padding: 0.55em 0.8em;
+  line-height: 1.3;
+  color: var(--eva-ink);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(odd) {
+  background: rgba(240, 135, 36, 0.03);
+}
+
+tbody tr:hover {
+  background-color: rgba(240, 135, 36, 0.14);
+}
+
+td p,
+td pre,
+td blockquote {
+  margin: 0.5em 0;
+}
+
+/* Forms & Inputs */
+textarea,
+input[type=text] {
+  margin: 0.2em 0 0.4em 0;
+  border: 1px solid var(--eva-amber-dim);
+  border-radius: 0;
+  padding: 6px 8px;
+  max-width: 98%;
+  color: var(--eva-ink);
+  caret-color: var(--eva-amber);
+  background-color: var(--eva-bg);
+  font-size: 0.95em;
+  font-family: inherit;
+  outline: none;
+}
+
+textarea::placeholder,
+input[type=text]::placeholder {
+  color: var(--eva-muted);
+}
+
+textarea:focus,
+input[type=text]:focus {
+  border-color: var(--eva-amber);
+  box-shadow: 0 0 8px rgba(240, 135, 36, 0.35);
+}
+
+select {
+  background-color: var(--eva-bg);
+  color: var(--eva-ink);
+  border: 1px solid var(--eva-amber-dim);
+  border-radius: 0;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.95em;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--eva-amber);
+  box-shadow: 0 0 8px rgba(240, 135, 36, 0.35);
+}
+
+input[type=checkbox],
+input[type=radio] {
+  accent-color: var(--eva-amber);
+  vertical-align: middle;
+  margin: 0 4px;
+}
+
+/* Buttons — NERV Sharp Geometric Controls */
+input[type=submit] {
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.88em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eva-bg);
+  background-color: var(--eva-amber);
+  border: 1px solid var(--eva-amber);
+  border-radius: 0;
+  box-shadow: 0 0 12px rgba(240, 135, 36, 0.3);
+  padding: 5px 14px;
+  margin: 0.4em 0.25em 0.4em 0;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type=submit]:hover {
+  background-color: var(--eva-amber-hi);
+  border-color: var(--eva-amber-hi);
+  box-shadow: 0 0 16px rgba(240, 135, 36, 0.55);
+}
+
+input[type=submit]:active {
+  transform: translateY(1px);
+}
+
+button,
+.lisp-btn {
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.88em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eva-amber);
+  background-color: var(--eva-bg);
+  border: 1px solid var(--eva-amber);
+  border-radius: 0;
+  padding: 5px 14px;
+  margin: 0.4em 0.25em 0.4em 0;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover,
+.lisp-btn:hover {
+  background-color: var(--eva-amber);
+  color: var(--eva-bg);
+  box-shadow: 0 0 14px rgba(240, 135, 36, 0.4);
+}
+
+button:active,
+.lisp-btn:active {
+  transform: translateY(1px);
+}
+
+input[type=submit]:disabled,
+button:disabled,
+.lisp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* New Thread Form — NERV Control Panel */
+.newthread-form {
+  margin: 1.5em 2% 2em 2%;
+  padding: 1.2em 1.5em;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber);
+  border-radius: 0;
+  box-shadow: 0 0 14px rgba(240, 135, 36, 0.15);
+  max-width: 640px;
+}
+
+.newthread-form h2 {
+  margin: 0 0 0.8em 0;
+  padding: 0 0 0.4em 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--eva-amber);
+  color: var(--eva-amber);
+}
+
+.newthread-form p {
+  margin: 0.5em 0;
+}
+
+.newthread-form input[type=text],
+.newthread-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 0.95em;
+}
+
+/* Preferences Form — NERV Tactical Selector */
+.preferences-form {
+  margin: 1.5em 2% 2em 2%;
+  padding: 1.2em 1.6em;
+  max-width: 640px;
+  background-color: var(--eva-panel);
+  border: 1px solid var(--eva-amber);
+  box-shadow: 0 0 14px rgba(240, 135, 36, 0.15);
+}
+
+.preferences-form p {
+  color: var(--eva-muted) !important;
+}
+
+.theme-option-label {
+  padding: 4px 12px;
+  border: 1px solid var(--eva-amber-dim);
+  color: var(--eva-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  min-width: 180px;
+  box-sizing: border-box;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.theme-option-label:hover {
+  background-color: var(--eva-amber-faint);
+  border-color: var(--eva-amber);
+}
+
+.theme-option-label:has(input:checked) {
+  background-color: var(--eva-amber);
+  color: var(--eva-bg);
+  border-color: var(--eva-amber);
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(240, 135, 36, 0.35);
+}
+
+fieldset.comment {
+  display: none;
+}
+
+fieldset {
+  border: 1px solid var(--eva-amber-dim);
+  background-color: var(--eva-panel);
+  padding: 1em;
+}
+
+ul {
+  margin: 0 0 1em 0;
+  padding: 0 0 1em 1.5em;
+  list-style-type: square;
+}
+
+/* Flash messages — Critical Alert */
+p.flash {
+  margin: 0.8em 2%;
+  padding: 0.7em 1em;
+  background-color: rgba(220, 38, 38, 0.16);
+  border: 1px solid var(--eva-red);
+  color: var(--eva-red-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.35);
+}
+
+/* Footer with NERV hazard stripe accent */
+p.footer {
+  font-size: 0.85em;
+  font-family: inherit;
+  background: transparent;
+  color: var(--eva-muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1.5em 2% 0 2%;
+  padding-top: 1em;
+  position: relative;
+}
+
+p.footer::before {
+  content: "";
+  display: block;
+  height: 8px;
+  margin-bottom: 1em;
+  background: var(--eva-hazard);
+  border-top: 1px solid var(--eva-amber);
+  border-bottom: 1px solid var(--eva-amber);
+}
+
+/* Error Page — NERV EMERGENCY Alert */
+.error-container {
+  margin: 2em 2%;
+  padding: 1.4em 1.6em;
+  background-color: var(--eva-panel);
+  color: var(--eva-ink);
+  border: 1px solid var(--eva-red);
+  border-left: 6px solid var(--eva-red);
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.3);
+  font-family: inherit;
+  position: relative;
+}
+
+.error-container::before {
+  content: "";
+  display: block;
+  height: 10px;
+  margin: -1.4em -1.6em 1.2em -1.6em;
+  background: repeating-linear-gradient(
+    -55deg,
+    #dc2626 0px,
+    #dc2626 10px,
+    #1a0505 10px,
+    #1a0505 20px
+  );
+  border-bottom: 1px solid var(--eva-red);
+}
+
+.error-container .error-title {
+  color: var(--eva-red-hi);
+  font-size: 1.25em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.55);
+  margin-top: 0;
+}
+
+.error-back-button {
+  border-radius: 0;
+  padding: 6px 16px;
+}
+
+/* Moderation Panel Overrides */
+body.moderation .comment-preview {
+  background-color: #05070e;
+  border-left: 3px solid var(--eva-amber);
+  color: var(--eva-ink);
+}
+
+body.moderation input[type=submit].delete-button {
+  background-color: var(--eva-red) !important;
+  color: var(--eva-bg) !important;
+  border-color: var(--eva-red) !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.45);
+}
+
+body.moderation input[type=submit].delete-button:hover {
+  background-color: var(--eva-red-hi) !important;
+  color: #ffffff !important;
+}
+
+body.moderation input[type=submit].shame-button {
+  background-color: transparent !important;
+  color: var(--eva-amber) !important;
+  border-color: var(--eva-amber) !important;
+}
+
+body.moderation input[type=submit].shame-button:hover {
+  background-color: var(--eva-amber) !important;
+  color: var(--eva-bg) !important;
+}
+
+/* Playground overrides */
+#playground-editor,
+#playground-output {
+  background-color: #05070e !important;
+  border: 1px solid var(--eva-amber) !important;
+  border-radius: 0;
+  color: var(--eva-ink) !important;
+  text-shadow: none !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  body {
+    padding: 0.4em 0.6em 1.5em 0.6em;
+  }
+
+  h1 {
+    font-size: 1.5em;
+    margin: 0.5em 0 0.3em 0;
+  }
+
+  h2 {
+    font-size: 1.15em;
+    margin: 0.5em 0;
+  }
+
+  p.nav {
+    margin: 0.5em 0;
+    line-height: 1.6;
+  }
+
+  hr {
+    margin: 0.8em 0;
+  }
+
+  dl {
+    margin: 0.5em 0;
+  }
+
+  dd {
+    padding: 0.7em 0.9em;
+  }
+
+  .newthread-form,
+  .preferences-form {
+    margin: 1.2em 0;
+    padding: 1em;
+  }
+
+  textarea,
+  input[type=text] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 1em 0;
+  }
+
+  th,
+  td {
+    padding: 0.4em 0.5em;
+    font-size: 0.9em;
+  }
+}
